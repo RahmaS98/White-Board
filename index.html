@@ -81,6 +81,8 @@ li{display:block}.row{display:flex;align-items:center;gap:6px;min-height:32px}
 .jd{font:600 13px Nunito,sans-serif;border:1px solid #c5ccd3;border-radius:6px;padding:3px;background:#fff;color:#222}
 .jt{font:600 15px Nunito,sans-serif;border:0;border-bottom:1px solid #c5ccd3;background:transparent;color:#222;flex:1;min-width:0}
 .jm{margin:8px 0 0 2px;padding-left:8px;border-left:3px solid var(--ink)}
+.tmx{font:700 15px Caveat,cursive;color:#2e6f40;white-space:nowrap}.row .ib{padding:4px 3px;font-size:16px}
+#list li>.row{flex-wrap:wrap}#list li>.row .tx{flex:1 1 40%;min-width:40%}
 </style>
 </head>
 <body>
@@ -100,6 +102,7 @@ li{display:block}.row{display:flex;align-items:center;gap:6px;min-height:32px}
     <button role="tab" data-p="q" aria-selected="false">Quran</button>
     <button role="tab" data-p="c" aria-selected="false">Code</button>
     <button role="tab" data-p="j" aria-selected="false">Plan</button>
+    <button role="tab" data-p="x" aria-selected="false">Stored</button>
     <button role="tab" data-p="s" aria-selected="false">Stats</button>
   </div>
   <div class="frame"><div class="board"><div id="main">
@@ -108,11 +111,11 @@ li{display:block}.row{display:flex;align-items:center;gap:6px;min-height:32px}
       <div class="title" id="title"></div>
       <button class="nav" id="next" aria-label="Next">›</button>
     </div>
-    <div id="mrow" style="margin:0 0 6px"><select id="model" aria-label="Layout" style="font:700 14px Nunito,sans-serif;padding:5px 8px;border:1px solid #c5ccd3;border-radius:8px;background:#fff;color:#222"></select></div><div id="wt" class="wd" hidden></div><div id="lv"><h2>Notes</h2>
+    <div id="tsum" style="font:700 15px Caveat,cursive;color:#2e6f40;margin:0 0 4px"></div><div id="mrow" style="margin:0 0 6px"><select id="model" aria-label="Layout" style="font:700 14px Nunito,sans-serif;padding:5px 8px;border:1px solid #c5ccd3;border-radius:8px;background:#fff;color:#222"></select></div><div id="wt" class="wd" hidden></div><div id="lv"><h2>Notes</h2>
     <textarea id="note" placeholder="Write here…" aria-label="Notes"></textarea>
     <h2>List</h2>
     <ul id="list"></ul>
-    <div class="add"><input id="new" placeholder="Add an item" aria-label="New list item"><button id="addBtn">Add</button></div></div><div id="tv" hidden><details id="sdet" style="margin:6px 0"><summary style="font:700 15px Nunito,sans-serif;cursor:pointer">Weekly schedule (repeats every week)</summary><div id="sdd" class="tf"><label><input type="checkbox">Sun</label><label><input type="checkbox">Mon</label><label><input type="checkbox">Tue</label><label><input type="checkbox">Wed</label><label><input type="checkbox">Thu</label><label><input type="checkbox">Fri</label><label><input type="checkbox">Sat</label></div><div class="tf"><input type="time" id="ss" value="08:00" aria-label="Start"><input type="time" id="se" value="09:00" aria-label="End"><input id="st" placeholder="Session title" aria-label="Session title"><select id="sc2" aria-label="Color"><option value="0">Blue</option><option value="1">Green</option><option value="2">Amber</option><option value="3">Coral</option><option value="4">Purple</option><option value="5">Gray</option></select><input id="sn" placeholder="Note (optional)" aria-label="Note" style="flex:1;min-width:140px"><button id="sbtn">Add to weekly schedule</button></div><div id="serr" style="color:var(--red);font-size:13px"></div><div id="sl"></div><button id="seed" class="ib" hidden>Load my school schedule (example)</button></details><div class="tf"><input type="time" id="ts" value="08:00" aria-label="Start"><input type="time" id="te" value="09:00" aria-label="End"><input id="tt" placeholder="Block title" aria-label="Block title"><select id="tc" aria-label="Color"><option value="0">Blue</option><option value="1">Green</option><option value="2">Amber</option><option value="3">Coral</option><option value="4">Purple</option><option value="5">Gray</option></select><button id="tbtn">Add</button></div><div id="terr" style="color:var(--red);font-size:13px"></div><div id="tl"></div></div><div id="pv" hidden></div><div id="dv" hidden></div></div><div id="stats" hidden></div><div id="qv" hidden><h2>Quran heart</h2><select id="qs" aria-label="Surah" style="width:100%;font:600 15px Nunito,sans-serif;padding:6px;border:1px solid #c5ccd3;border-radius:8px;background:#fff;color:#222"></select><svg id="qsvg" viewBox="0 0 340 300" width="100%" role="img"><title>Heart made of 114 surahs</title><defs><clipPath id="qc"><path id="qh" d="M170 282 C45 195 12 120 45 68 C78 20 142 30 170 80 C198 30 262 20 295 68 C328 120 295 195 170 282 Z"/></clipPath></defs><g id="qcells" clip-path="url(#qc)"></g><path d="M170 282 C45 195 12 120 45 68 C78 20 142 30 170 80 C198 30 262 20 295 68 C328 120 295 195 170 282 Z" style="fill:none;stroke:#222;stroke-width:2"/></svg><div id="qp"><div style="display:flex;justify-content:space-between;align-items:baseline"><span id="qn" style="font:700 26px Caveat,cursive;color:var(--red)"></span><span id="qt" style="font-size:13px;color:#445"></span></div><input type="range" id="qr" min="0" step="1" style="width:100%" aria-label="Verses memorized"><div id="qv2" style="font-size:14px"></div><div id="qtot" style="font-size:13px;color:#445;margin-top:6px"></div></div></div><div id="jv" hidden><h2>Project plans</h2><div class="tf"><input id="jn" placeholder="New project name" aria-label="New project name" style="flex:1"><button id="jadd">Add project</button></div><div id="jl"></div></div><div id="cv" hidden><h2>Programming brain</h2><svg id="bsvg" viewBox="0 0 340 250" width="100%" role="img"><title>Brain divided into programming topics</title><defs><clipPath id="bc"><ellipse cx="170" cy="105" rx="132" ry="80"/></clipPath></defs><g id="lobes" clip-path="url(#bc)"></g><ellipse cx="170" cy="105" rx="132" ry="80" style="fill:none;stroke:#222;stroke-width:2"/><g id="extra"></g><g id="blab"></g></svg><div id="bp"></div></div>
+    <div class="add"><input id="new" placeholder="Add an item" aria-label="New list item"><button id="addBtn">Add</button></div></div><div id="tv" hidden><details id="sdet" style="margin:6px 0"><summary style="font:700 15px Nunito,sans-serif;cursor:pointer">Weekly schedule (repeats every week)</summary><div id="sdd" class="tf"><label><input type="checkbox">Sun</label><label><input type="checkbox">Mon</label><label><input type="checkbox">Tue</label><label><input type="checkbox">Wed</label><label><input type="checkbox">Thu</label><label><input type="checkbox">Fri</label><label><input type="checkbox">Sat</label></div><div class="tf"><input type="time" id="ss" value="08:00" aria-label="Start"><input type="time" id="se" value="09:00" aria-label="End"><input id="st" placeholder="Session title" aria-label="Session title"><select id="sc2" aria-label="Color"><option value="0">Blue</option><option value="1">Green</option><option value="2">Amber</option><option value="3">Coral</option><option value="4">Purple</option><option value="5">Gray</option></select><input id="sn" placeholder="Note (optional)" aria-label="Note" style="flex:1;min-width:140px"><button id="sbtn">Add to weekly schedule</button></div><div id="serr" style="color:var(--red);font-size:13px"></div><div id="sl"></div><button id="seed" class="ib" hidden>Load my school schedule (example)</button></details><div class="tf"><input type="time" id="ts" value="08:00" aria-label="Start"><input type="time" id="te" value="09:00" aria-label="End"><input id="tt" placeholder="Block title" aria-label="Block title"><select id="tc" aria-label="Color"><option value="0">Blue</option><option value="1">Green</option><option value="2">Amber</option><option value="3">Coral</option><option value="4">Purple</option><option value="5">Gray</option></select><button id="tbtn">Add</button></div><div id="terr" style="color:var(--red);font-size:13px"></div><div id="tl"></div></div><div id="pv" hidden></div><div id="dv" hidden></div></div><div id="stats" hidden></div><div id="qv" hidden><h2>Quran heart</h2><select id="qs" aria-label="Surah" style="width:100%;font:600 15px Nunito,sans-serif;padding:6px;border:1px solid #c5ccd3;border-radius:8px;background:#fff;color:#222"></select><div class="tf" style="align-items:center"><span style="font-size:13px;color:#445">Zoom</span><button id="qzo" aria-label="Zoom out">-</button><span id="qzl" style="font-size:13px">100%</span><button id="qzi" aria-label="Zoom in">+</button></div><div id="qwrap" style="overflow:auto;max-height:560px;border-radius:12px;background:#fff;border:1px solid #d5dae0"><svg id="qsvg" viewBox="0 0 400 500" style="display:block;width:100%" role="img"><title>Anatomical heart divided into 114 surahs</title></svg></div><div id="qp"><div style="display:flex;justify-content:space-between;align-items:baseline"><span id="qn" style="font:700 26px Caveat,cursive;color:var(--red)"></span><span id="qt" style="font-size:13px;color:#445"></span></div><input type="range" id="qr" min="0" step="1" style="width:100%" aria-label="Verses memorized"><div id="qv2" style="font-size:14px"></div><div id="qtot" style="font-size:13px;color:#445;margin-top:6px"></div></div></div><div id="xv" hidden><h2>Stored tasks</h2><div id="xl"></div></div><div id="jv" hidden><h2>Project plans</h2><div class="tf"><input id="jn" placeholder="New project name" aria-label="New project name" style="flex:1"><button id="jadd">Add project</button></div><div id="jl"></div></div><div id="cv" hidden><h2>Programming brain</h2><svg id="bsvg" viewBox="0 0 340 250" width="100%" role="img"><title>Brain divided into programming topics</title><defs><clipPath id="bc"><ellipse cx="170" cy="105" rx="132" ry="80"/></clipPath></defs><g id="lobes" clip-path="url(#bc)"></g><ellipse cx="170" cy="105" rx="132" ry="80" style="fill:none;stroke:#222;stroke-width:2"/><g id="extra"></g><g id="blab"></g></svg><div id="bp"></div></div>
   </div></div>
   <div class="tray"></div>
   <div class="hint"><span id="status" aria-live="polite"></span><span id="ws"></span> <button class="out" id="out">Sign out</button><br><label class="car"><input type="checkbox" id="carry"> Carry unchecked items to the next day, week or month</label></div>
@@ -138,10 +141,10 @@ function label(){const d=base(P,off);
   if(P==='w'){const e=new Date(d);e.setDate(e.getDate()+6);const f={month:'short',day:'numeric'};return 'Week of '+d.toLocaleDateString(undefined,f)+' – '+e.toLocaleDateString(undefined,f)}
   return d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}
 const uid8=()=>Math.random().toString(36).slice(2,9),mk=t=>document.createElement(t);
-const norm=d=>({pj:Array.isArray(d&&d.pj)?d.pj:[],g:(d&&d.g)||'',q:(d&&d.q)||{},br:Array.isArray(d&&d.br)?d.br:[],sx:Array.isArray(d&&d.sx)?d.sx:[],n:(d&&d.n)||'',m:(d&&d.m)||'list',tb:Array.isArray(d&&d.tb)?d.tb:[],w:(d&&d.w)||0,sc:(d&&d.sc)||{},i:(Array.isArray(d&&d.i)?d.i:[]).map((x,n)=>({...x,id:x.id||'o'+n,s:Array.isArray(x.s)?x.s:[]}))});
+const norm=d=>({st:Array.isArray(d&&d.st)?d.st:[],pj:Array.isArray(d&&d.pj)?d.pj:[],g:(d&&d.g)||'',q:(d&&d.q)||{},br:Array.isArray(d&&d.br)?d.br:[],sx:Array.isArray(d&&d.sx)?d.sx:[],n:(d&&d.n)||'',m:(d&&d.m)||'list',tb:Array.isArray(d&&d.tb)?d.tb:[],w:(d&&d.w)||0,sc:(d&&d.sc)||{},i:(Array.isArray(d&&d.i)?d.i:[]).map((x,n)=>({...x,id:x.id||'o'+n,s:Array.isArray(x.s)?x.s:[]}))});
 const cur=()=>cache[key()]||(cache[key()]=norm(uid&&ls('wb-'+uid+'-'+key())));
 const say=t=>$('status').textContent=t;
-let PR=null;const ws=t=>{$('ws').textContent=' · v10 '+t};
+let PR=null;const ws=t=>{$('ws').textContent=' · v13 '+t};
 function pref(){if(PR)return PR;const C=window.Capacitor;if(!C)return null;try{PR=(C.Plugins&&C.Plugins.WidgetBridge)||(C.registerPlugin&&C.registerPlugin('WidgetBridge'))}catch(e){ws('bridge error: '+e)}return PR}
 let lastW='';
 function widget(){if(!uid)return;const p=pref();if(!p){ws('no app bridge (use the APK)');return}
@@ -220,7 +223,7 @@ function repUI(it){const d=mk('div');d.className='pn';
   const g=mk('button');g.className='ib';g.textContent='Start';
   g.onclick=()=>{const days=chips.map((c,i)=>c.checked?i:-1).filter(i=>i>=0);if(sel.value==='x'&&!days.length)return;startRep(it.id,{f:sel.value,days,cnt:cc.checked,step:Math.max(1,+st.value||1)})};
   d.append(l2,st,g);return d}
-function panelUI(it){if(panel.k==='r')return repUI(it);const d=mk('div');d.className='pn';const inp=mk('input');inp.placeholder=panel.k==='s'?'Sub-item':'What to do';inp.setAttribute('aria-label','Text');let sel=null;
+function panelUI(it){if(panel.k==='r')return repUI(it);if(panel.k==='x')return storeUI(it);if(panel.k==='t')return timeUI(it);const d=mk('div');d.className='pn';const inp=mk('input');inp.placeholder=panel.k==='s'?'Sub-item':'What to do';inp.setAttribute('aria-label','Text');let sel=null;
   if(panel.k==='p'){sel=mk('select');targets().forEach(t=>{const o=mk('option');o.value=t.k;o.textContent=t.l;sel.append(o)});d.append(sel)}
   const g=mk('button');g.textContent='Add';g.className='ib';
   const run=()=>{const t=inp.value.trim();if(!t)return;if(panel.k==='s')mut(it.id,x=>{x.s.push({t,d:false});x.d=false});else splitAdd(it.id,sel.value,t)};
@@ -287,14 +290,36 @@ async function renderSched(){const sc=await getBoard('sched'),L=$('sl');L.innerH
     r.append(sp,e,x);L.append(r)});$('seed').hidden=sc.tb.length>0}
 const QN='الفاتحة|البقرة|آل عمران|النساء|المائدة|الأنعام|الأعراف|الأنفال|التوبة|يونس|هود|يوسف|الرعد|إبراهيم|الحجر|النحل|الإسراء|الكهف|مريم|طه|الأنبياء|الحج|المؤمنون|النور|الفرقان|الشعراء|النمل|القصص|العنكبوت|الروم|لقمان|السجدة|الأحزاب|سبأ|فاطر|يس|الصافات|ص|الزمر|غافر|فصلت|الشورى|الزخرف|الدخان|الجاثية|الأحقاف|محمد|الفتح|الحجرات|ق|الذاريات|الطور|النجم|القمر|الرحمن|الواقعة|الحديد|المجادلة|الحشر|الممتحنة|الصف|الجمعة|المنافقون|التغابن|الطلاق|التحريم|الملك|القلم|الحاقة|المعارج|نوح|الجن|المزمل|المدثر|القيامة|الإنسان|المرسلات|النبأ|النازعات|عبس|التكوير|الانفطار|المطففين|الانشقاق|البروج|الطارق|الأعلى|الغاشية|الفجر|البلد|الشمس|الليل|الضحى|الشرح|التين|العلق|القدر|البينة|الزلزلة|العاديات|القارعة|التكاثر|العصر|الهمزة|الفيل|قريش|الماعون|الكوثر|الكافرون|النصر|المسد|الإخلاص|الفلق|الناس'.split('|'),QV=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
 let qi=0,qb=null,qL=null,sv2=null;const sv=k=>{clearTimeout(sv2);sv2=setTimeout(()=>savePush(k),500)};
-function qLayout(){if(qL)return qL;const p=$('qh');let best=[];
-  try{for(let c=30;c>=12;c--){const L=[];for(let y=22+c/2;y<290;y+=c)for(let x=10+c/2;x<332;x+=c)if(p.isPointInFill(new DOMPoint(x,y)))L.push([x,y,c]);if(L.length>=114){best=L;break}}}catch(e){}
-  best.sort((a,b)=>(Math.round(a[1])-Math.round(b[1]))||(b[0]-a[0]));return qL=best.slice(0,114)}
-function drawQ(){let h='',sel='';qLayout().forEach((c,i)=>{const n=i+1,p=Math.min(1,(qb.q[n]||0)/QV[i]),sz=c[2]-1.5;
-  const g='<g data-i="'+i+'" style="cursor:pointer"><rect x="'+(c[0]-sz/2)+'" y="'+(c[1]-sz/2)+'" width="'+sz+'" height="'+sz+'" rx="3" style="fill:'+(p>0?'rgba(31,58,138,'+(0.15+0.85*p)+')':'#eef1f3')+';stroke:'+(i===qi?'#c0392b':'#8e959e')+';stroke-width:'+(i===qi?2.5:0.8)+'"/><text x="'+c[0]+'" y="'+(c[1]+3)+'" text-anchor="middle" style="font-size:'+Math.max(8,c[2]*0.4)+'px;fill:'+(p>0.55?'#fff':'#222')+';pointer-events:none">'+n+'</text></g>';
-  if(i===qi)sel=g;else h+=g});$('qcells').innerHTML=h+sel;
-  let t=0,d=0;QV.forEach((v,i)=>{t+=Math.min(v,qb.q[i+1]||0);if((qb.q[i+1]||0)>=v)d++});
-  $('qtot').textContent=d+' of 114 surahs complete · '+t+' of 6236 verses ('+Math.round(100*t/6236)+'%)'}
+const hmb=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const HSH=[[[175,478],[95,430,55,330,70,245],[82,180,130,150,185,158],[215,130,270,125,315,160],[360,200,365,290,320,365],[285,425,235,455,175,478]],[[215,165],[200,100,210,45,265,38],[310,32,342,62,346,108],'L',[314,112],[310,86,294,70,270,74],[246,80,244,118,252,168]],[[158,170],[145,112,156,70,190,52],'L',[236,66],[214,86,222,120,232,166]],[[104,178],[92,122,98,82,120,58],'L',[170,66],[152,92,152,124,160,172]]];
+function hpd(sh){let d='M'+sh[0][0]+' '+sh[0][1],m='C';for(let i=1;i<sh.length;i++){const q=sh[i];if(q==='L'){m='L';continue}d+=m==='L'?'L'+q[0]+' '+q[1]:'C'+q.join(' ');m='C'}return d+'Z'}
+function hpoly(sh){const P=[sh[0]];let cur=sh[0],m='C';for(let i=1;i<sh.length;i++){const q=sh[i];if(q==='L'){m='L';continue}if(m==='L'){P.push(q);cur=q}else{for(let k=1;k<=24;k++){const t=k/24,u=1-t;P.push([u*u*u*cur[0]+3*u*u*t*q[0]+3*u*t*t*q[2]+t*t*t*q[4],u*u*u*cur[1]+3*u*u*t*q[1]+3*u*t*t*q[3]+t*t*t*q[5]])}cur=[q[4],q[5]]}m='C'}return P}
+const HPO=HSH.map(hpoly);
+function hinP(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c}return c}
+const hins=(x,y)=>HPO.some(P=>hinP(x,y,P));
+function hbuild(n){const r=hmb(7);let seeds=[];
+  for(let s=40;s>=20;s-=0.5){const L=[];for(let y=30,rw=0;y<480;y+=s*0.866,rw++)for(let x=40+(rw%2)*s/2;x<350;x+=s)if(hins(x,y))L.push([x+(r()-.5)*s*.25,y+(r()-.5)*s*.25]);if(L.length>=n){seeds=L;break}}
+  while(seeds.length>n)seeds.splice(Math.floor(r()*seeds.length),1);
+  const pts=[];for(let y=26;y<484;y+=3)for(let x=40;x<352;x+=3)if(hins(x,y))pts.push([x,y]);
+  const near=(px,py)=>{let b=0,bd=1e9;for(let i=0;i<seeds.length;i++){const d=(px-seeds[i][0])**2+(py-seeds[i][1])**2;if(d<bd){bd=d;b=i}}return b};
+  for(let it=0;it<8;it++){const sx=seeds.map(()=>0),sy=seeds.map(()=>0),sc=seeds.map(()=>0);pts.forEach(p=>{const b=near(p[0],p[1]);sx[b]+=p[0];sy[b]+=p[1];sc[b]++});seeds=seeds.map((q,i)=>sc[i]?[sx[i]/sc[i],sy[i]/sc[i]]:q)}
+  const cells=seeds.map((q,i)=>{let P=[[20,10],[380,10],[380,500],[20,500]];
+    for(let j=0;j<seeds.length&&P.length;j++){if(j===i)continue;const t=seeds[j],mx=(q[0]+t[0])/2,my=(q[1]+t[1])/2,nx=t[0]-q[0],ny=t[1]-q[1],Q2=[];
+      for(let k=0;k<P.length;k++){const a=P[k],b=P[(k+1)%P.length],sa=(a[0]-mx)*nx+(a[1]-my)*ny,sb=(b[0]-mx)*nx+(b[1]-my)*ny;if(sa<=0)Q2.push(a);if((sa<0&&sb>0)||(sa>0&&sb<0)){const u=sa/(sa-sb);Q2.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u])}}P=Q2}return P});
+  const lab=seeds.map(()=>[0,0,0]);pts.forEach(p=>{const b=near(p[0],p[1]);lab[b][0]+=p[0];lab[b][1]+=p[1];lab[b][2]++});
+  const Lb=lab.map((l,i)=>l[2]?[l[0]/l[2],l[1]/l[2],l[2]]:[seeds[i][0],seeds[i][1],1]);
+  return Lb.map((_,i)=>i).sort((a,b)=>{const ra=Math.round(Lb[a][1]/34),rb=Math.round(Lb[b][1]/34);return ra-rb||Lb[b][0]-Lb[a][0]}).map(i=>({c:cells[i],x:Lb[i][0],y:Lb[i][1],a:Lb[i][2]*9}))}
+const qLayout=()=>qL||(qL=hbuild(114));
+function drawQ(){const D=HSH.map(h=>'<path d="'+hpd(h)+'"/>').join('');
+  let h='<g stroke="#222" stroke-width="7" fill="#222" stroke-linejoin="round">'+D+'</g><g fill="#fff">'+D+'</g><defs><clipPath id="qc">'+D+'</clipPath></defs><g clip-path="url(#qc)">',t='',sel='';
+  qLayout().forEach((c,i)=>{const p=Math.min(1,(qb.q[i+1]||0)/QV[i]),pts=c.c.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+    const g='<g class="c" data-i="'+i+'" style="cursor:pointer"><polygon points="'+pts+'" fill="'+(p>0?'rgba(31,58,138,'+(0.15+0.85*p).toFixed(2)+')':'#f7fafc')+'" stroke="'+(i===qi?'#c0392b':'#222')+'" stroke-width="'+(i===qi?3:1.1)+'"/></g>';
+    if(i===qi)sel=g;else h+=g;
+    const fs=Math.min(10,Math.max(6.5,Math.sqrt(c.a)/(QN[i].length*0.62)));
+    t+='<text x="'+c.x.toFixed(1)+'" y="'+(c.y+3).toFixed(1)+'" text-anchor="middle" font-size="'+fs.toFixed(1)+'" fill="'+(p>0.55?'#fff':'#111')+'" style="pointer-events:none">'+QN[i]+'</text>'});
+  $('qsvg').innerHTML=h+sel+'</g>'+t;
+  let tt=0,d=0;QV.forEach((v,i)=>{tt+=Math.min(v,qb.q[i+1]||0);if((qb.q[i+1]||0)>=v)d++});
+  $('qtot').textContent=d+' of 114 surahs complete · '+tt+' of 6236 verses ('+Math.round(100*tt/6236)+'%)'}
 function infoQ(){const v=qb.q[qi+1]||0;$('qn').textContent=(qi+1)+'. '+QN[qi];$('qs').value=qi;const r=$('qr');r.max=QV[qi];r.value=v;readQ()}
 function readQ(){const v=qb.q[qi+1]||0;$('qv2').textContent='Verses memorized: '+v+' / '+QV[qi]+' ('+Math.round(100*v/QV[qi])+'%)'}
 async function showQ(){qb=await getBoard('quran');
@@ -323,6 +348,44 @@ function infoC(){const a=brb.br[ci],P=$('bp');P.innerHTML='';
 async function showC(){brb=await getBoard('brain');
   if(brb.br.length<6){brb.br=BD.map((a,i)=>({id:'a'+i,n:a[0],s:a[1].map(t=>({t,p:0}))}));savePush('brain')}
   drawC();infoC()}
+let ticks=[];
+const tsec=o=>(o.tm||0)+(o.run?Math.floor((Date.now()-o.run)/1000):0),isRun=o=>!!o.run||(o.s||[]).some(y=>y.run),itemTotal=o=>tsec(o)+(o.s||[]).reduce((a,y)=>a+tsec(y),0);
+const fmtT=s=>{const m=Math.round(s/60);return s>0&&m===0?'<1m':m>=60?Math.floor(m/60)+'h '+pad(m%60)+'m':m+'m'};
+const hms=s=>Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);
+const tmLabel=o=>isRun(o)?'⏺ '+hms(itemTotal(o)):'⏱ '+fmtT(itemTotal(o));
+const tsumText=c=>{const t=c.i.reduce((a,x)=>a+itemTotal(x),0);return t>0?'⏱ Time spent here: '+fmtT(t):''};
+const tsumUp=c=>{$('tsum').textContent=tsumText(c)};
+setInterval(()=>{ticks.forEach(([e,o])=>{if(e.isConnected)e.textContent=tmLabel(o)});if(ticks.length&&'dwm'.includes(P))tsumUp(cur())},1000);
+function timeUI(it){const d=mk('div'),j=panel.j,tg=()=>j!=null?it.s[j]:it,o=tg();d.className='pn';
+  const lb=mk('span');lb.style.cssText='font-size:13px;color:#445;flex:1 0 100%';lb.textContent='Time on "'+o.t+'": '+tmLabel(o);d.append(lb);
+  const q=x=>j!=null?x.s[j]:x;
+  const go=mk('button');go.className='ib';go.textContent=o.run?'⏹ Stop':'▶ Start';go.onclick=()=>mut(it.id,x=>{const y=q(x);if(y.run){y.tm=(y.tm||0)+Math.floor((Date.now()-y.run)/1000);delete y.run}else y.run=Date.now()});
+  const mi=mk('input');mi.type='number';mi.min=1;mi.placeholder='minutes';mi.style.cssText='width:90px;flex:none';mi.setAttribute('aria-label','Minutes to add');
+  const ad=mk('button');ad.className='ib';ad.textContent='Add';ad.onclick=()=>{const m=+mi.value;if(m>0)mut(it.id,x=>{const y=q(x);y.tm=(y.tm||0)+Math.round(m*60)})};
+  const rs=mk('button');rs.className='ib';rs.textContent='Reset';rs.onclick=()=>mut(it.id,x=>{const y=q(x);y.tm=0;delete y.run});
+  d.append(go,mi,ad,rs);return d}
+let xb=null;
+function storeUI(it){const d=mk('div'),w=mk('input'),r=mk('input'),g=mk('button');d.className='pn';
+  w.placeholder='Why? (optional)';w.setAttribute('aria-label','Reason');r.placeholder='Replacement task (optional)';r.setAttribute('aria-label','Replacement task');
+  g.className='ib';g.textContent='⏸ Store';g.onclick=()=>storeItem(it.id,w.value.trim(),r.value.trim());d.append(w,r,g);return d}
+async function storeItem(id,why,repl){const c=cur(),i=c.i.findIndex(x=>x.id===id);if(i<0)return;const it=c.i[i],now=Date.now();
+  const stop=o=>{if(o.run){o.tm=(o.tm||0)+Math.floor((now-o.run)/1000);delete o.run}};stop(it);(it.s||[]).forEach(stop);
+  const sb2=await getBoard('stored');let tpl=null;
+  if(it.rid){const rp=await getBoard('rep'),t=rp.i.find(y=>y.id===it.rid);
+    if(t){tpl=JSON.parse(JSON.stringify(t));if(repl){t.t=repl;t.next=repl;t.s=[]}else rp.i=rp.i.filter(y=>y!==t);savePush('rep')}}
+  sb2.st.unshift({id:uid8(),it:JSON.parse(JSON.stringify(it)),why,at:dk(new Date()).slice(2),pt:P,tpl});
+  c.i.splice(i,1);
+  if(repl){const n={id:uid8(),t:repl,d:false,s:[]};if(it.u)n.u=1;if(it.ap)n.ap=1;if(tpl)n.rid=it.rid;c.i.splice(i,0,n)}
+  savePush('stored');panel=null;persist();render();say('Stored. Find it in the Stored tab.')}
+async function restoreX(e){const sb2=await getBoard('stored'),k=keyOf(e.pt||'d',0),b=await getBoard(k),it=e.it;
+  if(e.tpl){const rp=await getBoard('rep'),t=e.tpl;if(rp.i.some(y=>y.id===t.id))t.id=uid8();it.rid=t.id;t.next=it.t;rp.i.push(t);savePush('rep')}
+  b.i.push(it);savePush(k);sb2.st=sb2.st.filter(y=>y.id!==e.id);xb=sb2;savePush('stored');renderX();say('Restored to '+(e.pt==='w'?'this week':e.pt==='m'?'this month':'today')+' as it was')}
+function renderX(){const L=$('xl');L.innerHTML='';if(!xb.st.length){L.textContent='Nothing stored. Tap ⏸ on a task to put it aside.';return}
+  xb.st.forEach(e=>{const c=mk('div'),h=mk('div'),t=mk('span'),r=mk('button'),x=mk('button'),m=mk('div');c.className='jc';h.className='row';t.className='tx';t.style.cssText='font:800 15px Nunito,sans-serif;color:#222;flex:1';t.textContent=e.it.t;
+    r.className=x.className='ib';r.textContent='▶ Restore';r.onclick=()=>restoreX(e);x.textContent='✕';x.setAttribute('aria-label','Delete stored task');
+    x.onclick=()=>{if(confirm('Delete this stored task?')){xb.st=xb.st.filter(y=>y!==e);savePush('stored');renderX()}};h.append(t,r,x);
+    m.style.cssText='font-size:13px;color:#445';const bits=[e.at];if(e.why)bits.push(e.why);const tt=itemTotal(e.it);if(tt>0)bits.push('⏱ '+fmtT(tt));if((e.it.s||[]).length)bits.push(e.it.s.length+' sub-tasks');if(e.tpl)bits.push('🔁 repeating');m.textContent=bits.join(' · ');c.append(h,m);L.append(c)})}
+async function showX(){xb=await getBoard('stored');renderX()}
 let fd=0;
 const SV=(p,st)=>'<svg class="dc" aria-hidden="true" viewBox="0 0 60 40" style="'+st+'">'+p+'</svg>';
 const CLOUD='<path d="M8 34 a8 8 0 0 1 2-15 a11 11 0 0 1 21-3 a10 10 0 0 1 18 6 a7 7 0 0 1-1 12z" fill="#e3eaf7" stroke="#222" stroke-width="1.2"/>';
@@ -337,7 +400,7 @@ function renderDaily(c){const dv=$('dv'),a=document.activeElement,force=fd;fd=0;
   const done=()=>{fd=1;persist();render()};
   [['u','Urgent','#c3d6c4',x=>x.u,{u:1}],['a','Appointment','#ead4d4',x=>x.ap&&!x.u,{ap:1}],['t','Task list','#dae8d9',x=>!x.u&&!x.ap,{}]].forEach(([ar,nm,bg,f,fl])=>{const b=box(ar,nm,bg);
     c.i.filter(f).forEach(it=>{const r=mk('div'),cb=mk('input'),t=mk('span'),x=mk('button');r.className='row'+(it.d?' done':'');cb.type='checkbox';cb.checked=!!it.d;cb.setAttribute('aria-label','Mark done');
-      cb.onchange=()=>{it.d=cb.checked;(it.s||[]).forEach(y=>y.d=cb.checked);done()};t.className='tx';t.textContent=it.t;x.className='ib';x.textContent='✕';x.setAttribute('aria-label','Delete');x.onclick=()=>{c.i.splice(c.i.indexOf(it),1);done()};const ub=mk('button');ub.className='ib';ub.textContent='⚡';ub.style.opacity=it.u?1:.3;ub.setAttribute('aria-label',it.u?'Remove urgent':'Mark urgent');ub.onclick=()=>{it.u=!it.u;done()};r.append(cb,t,ub,x);b.append(r)});
+      cb.onchange=()=>{it.d=cb.checked;(it.s||[]).forEach(y=>y.d=cb.checked);done()};t.className='tx';t.textContent=it.t;x.className='ib';x.textContent='✕';x.setAttribute('aria-label','Delete');x.onclick=()=>{c.i.splice(c.i.indexOf(it),1);done()};const ub=mk('button');ub.className='ib';ub.textContent='⚡';ub.style.opacity=it.u?1:.3;ub.setAttribute('aria-label',it.u?'Remove urgent':'Mark urgent');ub.onclick=()=>{it.u=!it.u;done()};const tq=mk('span'),tg=mk('button');tq.className='tmx';if(itemTotal(it)>0||isRun(it)){tq.textContent=tmLabel(it);if(isRun(it)){tq.style.color='#c0392b';ticks.push([tq,it])}}tg.className='ib';tg.textContent=isRun(it)?'⏹':'⏱';tg.setAttribute('aria-label','Start or stop timer');tg.onclick=()=>{if(it.run){it.tm=(it.tm||0)+Math.floor((Date.now()-it.run)/1000);delete it.run}else it.run=Date.now();done()};r.append(cb,t,tq,tg,ub,x);b.append(r)});
     const ai=mk('input');ai.className='ai';ai.placeholder='Add…';ai.setAttribute('aria-label','Add to '+nm);ai.onkeydown=e=>{const t=ai.value.trim();if(e.key==='Enter'&&t){c.i.push({id:uid8(),t,d:false,s:[],...fl});done()}};b.append(ai);
     if(ar==='u')b.insertAdjacentHTML('beforeend',SV(FLOWER,'right:6px;bottom:6px;width:40px;opacity:.9'))});
   const g=box('g','Goal for today','#f3e3e8'),gi=mk('input');gi.className='ai';gi.placeholder='Today\u2019s goal…';gi.value=c.g||'';gi.setAttribute('aria-label','Goal for today');gi.oninput=()=>{c.g=gi.value;clearTimeout(timer);timer=setTimeout(persist,600)};g.append(gi);
@@ -380,8 +443,9 @@ function renderJ(){const L=$('jl');L.innerHTML='';if(!jb.pj.length){L.textConten
       am.onkeydown=e=>{const t=am.value.trim();if(e.key==='Enter'&&t){p.ms.push({id:uid8(),t,due:'',d:false,s:[]});savePush('projects');renderJ()}};c.append(am)}
     L.append(c)})}
 function render(){
+  ticks=[];
   const c=cur(),ul=$('list'),note=$('note'),big=P==='w'||P==='m';
-  $('title').textContent=label();applyModel(c);
+  $('title').textContent=label();applyModel(c);tsumUp(c);
   if(document.activeElement!==note&&note.value!==c.n)note.value=c.n;
   ul.innerHTML='';
   c.i.forEach((it,idx)=>{
@@ -392,11 +456,15 @@ function render(){
     const s=mk('span');s.className='tx';s.textContent=(it.u?'⚡ ':'')+(it.ap?'📅 ':'')+(it.rid?'🔁 ':'')+(it.r?'↻ ':'')+(it.up?'⤴ ':'')+it.t;
     row.append(cb,s);
     const pg=prog(it);if(pg){const q=mk('span');q.className='prog';q.textContent=pg;row.append(q)}
+    const tt=itemTotal(it);if(tt>0||isRun(it)){const q2=mk('span');q2.className='tmx';q2.textContent=tmLabel(it);if(isRun(it)){q2.style.color='#c0392b';ticks.push([q2,it])}row.append(q2)}
     const bt=(txt,lab,fn)=>{const b=mk('button');b.className='ib';b.textContent=txt;b.setAttribute('aria-label',lab);b.onclick=fn;row.append(b);return b};
+    const tg2=j=>()=>{panel=panel&&panel.id===it.id&&panel.k==='t'&&panel.j===j?null:{id:it.id,k:'t',j};render()};
     const tog=k=>()=>{panel=panel&&panel.id===it.id&&panel.k===k?null:{id:it.id,k};render()};
     bt('⚡',it.u?'Remove urgent':'Mark urgent',()=>mut(it.id,x=>{x.u=!x.u})).style.opacity=it.u?1:.3;
+    bt('⏱','Time',tg2()).style.color=isRun(it)?'#c0392b':'';
     bt('＋','Add sub-item',tog('s'));
     bt('🔁','Repeat',tog('r'));
+    bt('⏸','Store this task',tog('x'));
     if(big)bt('⇲',P==='m'?'Split into weeks':'Split into days',tog('p'));
     bt('✕','Delete item',()=>{if(it.up)unlink(it);c.i.splice(idx,1);persist();render()});
     li.append(row);
@@ -408,7 +476,7 @@ function render(){
         const x2=mk('button');x2.className='ib';x2.textContent='✕';x2.setAttribute('aria-label','Delete sub-item');
         const u2=mk('button');u2.className='ib';u2.textContent='⚡';u2.style.opacity=q.u?1:.3;u2.setAttribute('aria-label',q.u?'Remove urgent':'Mark urgent');u2.onclick=()=>mut(it.id,x=>{x.s[j].u=!x.s[j].u});
         x2.onclick=()=>mut(it.id,x=>{x.s.splice(j,1);if(x.s.length)x.d=x.s.every(y=>y.d)});
-        r2.append(c2,t2,u2,x2);l2.append(r2);su.append(l2)});li.append(su)}
+        const tq2=mk('span');tq2.className='tmx';if(itemTotal(q)>0||isRun(q)){tq2.textContent=tmLabel(q);if(isRun(q)){tq2.style.color='#c0392b';ticks.push([tq2,q])}}const tb2=mk('button');tb2.className='ib';tb2.textContent='⏱';tb2.style.color=isRun(q)?'#c0392b':'';tb2.setAttribute('aria-label','Time');tb2.onclick=tg2(j);r2.append(c2,t2,tq2,tb2,u2,x2);l2.append(r2);su.append(l2)});li.append(su)}
     if(panel&&panel.id===it.id)li.append(panelUI(it));
     ul.append(li)});
   if(panel){const i=ul.querySelector('.pn input');if(i)i.focus()}
@@ -424,7 +492,7 @@ async function carryOver(k){
     if(items.length&&!cur().i.length)cache[k].i=items;break}}
 }
 async function load(){
-  if(P==='s')return showStats();if(P==='q')return showQ();if(P==='c')return showC();if(P==='j')return showJ();
+  if(P==='s')return showStats();if(P==='q')return showQ();if(P==='c')return showC();if(P==='j')return showJ();if(P==='x')return showX();
   const k=key();render();if(!uid)return;
   const {data,error}=await sb.from('boards').select('data').eq('key',k).maybeSingle();
   if(error){say('Offline. Showing saved copy');widget();return}
@@ -437,18 +505,21 @@ async function showStats(){
   const all={},pre='wb-'+uid+'-';
   if(uid){const {data}=await sb.from('boards').select('key,data');(data||[]).forEach(r=>all[r.key]=norm(r.data))}
   Object.keys(localStorage).forEach(k=>{if(k.startsWith(pre)){const kk=k.slice(pre.length);if(!all[kk])all[kk]=norm(ls(k))}});
-  const by={d:{t:0,c:0},w:{t:0,c:0},m:{t:0,c:0}},wd=[0,0,0,0,0,0,0],days={};let T=0,C=0;
+  const by={d:{t:0,c:0},w:{t:0,c:0},m:{t:0,c:0}},wd=[0,0,0,0,0,0,0],days={},dT={},agg={};let T=0,C=0;
   Object.keys(all).forEach(k=>{const p=k[0],it=all[k].i,c=it.filter(x=>x.d).length;
     if(by[p]){by[p].t+=it.length;by[p].c+=c;T+=it.length;C+=c}
-    if(p==='d'){days[k.slice(2)]=[c,it.length];wd[new Date(k.slice(2)+'T12:00:00').getDay()]+=c}});
+    if(p==='d'){dT[k.slice(2)]=it.reduce((a,x)=>a+itemTotal(x),0);if(k.slice(2,9)===keyOf('m',0).slice(2))it.forEach(x=>{const t=itemTotal(x);if(t>0){const g=x.rid||x.t.toLowerCase();agg[g]=agg[g]||{t:x.t,s:0};agg[g].s+=t;agg[g].t=x.t}});days[k.slice(2)]=[c,it.length];wd[new Date(k.slice(2)+'T12:00:00').getDay()]+=c}});
   const ds=o=>keyOf('d',o).slice(2),pc=a=>a.t?Math.round(100*a.c/a.t)+'%':'—';
   let st=0,o=days[ds(0)]&&days[ds(0)][0]>0?0:-1;while(days[ds(o)]&&days[ds(o)][0]>0){st++;o--}
-  const fmt=m=>Math.floor(m/60)+'h '+pad(m%60)+'m',mon0=base('w',0);let dm=0,pm=0;for(let i=0;i<7;i++){const x=new Date(mon0);x.setDate(mon0.getDate()+i);const b=all[dk(x)];if(b)b.tb.forEach(y=>{if(y.d)dm+=mins(y.e)-mins(y.s)})}
+  const fmt=m=>Math.floor(m/60)+'h '+pad(m%60)+'m',mon0=base('w',0);let dm=0,pm=0,wT=0;for(let i=0;i<7;i++){const x=new Date(mon0);x.setDate(mon0.getDate()+i);wT+=dT[dk(x).slice(2)]||0;const b=all[dk(x)];if(b)b.tb.forEach(y=>{if(y.d)dm+=mins(y.e)-mins(y.s)})}
   if(all.sched)all.sched.tb.forEach(t=>pm+=(mins(t.e)-mins(t.s))*t.days.length);
+  let mxT=1;const tc=[];for(let i=6;i>=0;i--){const v=dT[keyOf('d',-i).slice(2)]||0;mxT=Math.max(mxT,v);tc.push([v,base('d',-i).toLocaleDateString(undefined,{weekday:'short'})])}
+  const top=Object.values(agg).sort((a,b)=>b.s-a.s).slice(0,5).map(a=>'<div class="s" style="text-align:left;grid-column:1/3">'+esc(a.t)+'<b style="display:inline;font-size:20px;float:right">'+fmtT(a.s)+'</b></div>').join('');
+  const tmHtml='<h2>Time spent (last 7 days)</h2><div class="bars">'+tc.map(([v,n])=>'<div class="col">'+fmtT(v)+'<div class="bar" style="height:'+Math.max(4,Math.round(v/mxT*70))+'px"><i style="height:100%"></i></div>'+n+'</div>').join('')+'</div><div class="g"><div class="s" style="grid-column:1/3"><b>'+fmtT(wT)+'</b>tracked this week</div></div>'+(top?'<h2>Most time this month</h2><div class="g">'+top+'</div>':'');
   const N=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],mx=Math.max(...wd);
   let max=1;const cols=[];for(let i=6;i>=0;i--){const v=days[ds(-i)]||[0,0];max=Math.max(max,v[1]);cols.push([v,base('d',-i).toLocaleDateString(undefined,{weekday:'short'})])}
   const bars=cols.map(([v,n])=>'<div class="col">'+v[0]+'/'+v[1]+'<div class="bar" style="height:'+Math.max(6,Math.round(v[1]/max*70))+'px"><i style="height:'+(v[1]?Math.round(100*v[0]/v[1]):0)+'%"></i></div>'+n+'</div>').join('');
-  $('stats').innerHTML='<h2>Last 7 days (done / total)</h2><div class="bars">'+bars+'</div><div class="g"><div class="s"><b>'+st+'</b>day streak</div><div class="s"><b>'+C+'/'+T+'</b>items done</div><div class="s"><b>'+pc(by.d)+'</b>days</div><div class="s"><b>'+pc(by.w)+'</b>weeks</div><div class="s"><b>'+pc(by.m)+'</b>months</div><div class="s"><b>'+(mx?N[wd.indexOf(mx)].slice(0,3):'—')+'</b>best day</div><div class="s" style="grid-column:1/3"><b>'+fmt(dm)+(pm?' / '+fmt(pm):'')+'</b>study time this week</div></div>';
+  $('stats').innerHTML='<h2>Last 7 days (done / total)</h2><div class="bars">'+bars+'</div><div class="g"><div class="s"><b>'+st+'</b>day streak</div><div class="s"><b>'+C+'/'+T+'</b>items done</div><div class="s"><b>'+pc(by.d)+'</b>days</div><div class="s"><b>'+pc(by.w)+'</b>weeks</div><div class="s"><b>'+pc(by.m)+'</b>months</div><div class="s"><b>'+(mx?N[wd.indexOf(mx)].slice(0,3):'—')+'</b>best day</div><div class="s" style="grid-column:1/3"><b>'+fmt(dm)+(pm?' / '+fmt(pm):'')+'</b>study time this week</div></div>'+tmHtml;
 }
 function live(){
   if(chan)sb.removeChannel(chan);
@@ -457,7 +528,7 @@ function live(){
     cache[r.key]=norm(r.data);ls('wb-'+uid+'-'+r.key,cache[r.key]);
     if(r.key===key()&&P!=='s')render();else if(P==='w'&&r.key[0]==='d'&&cur().m==='plan')renderPlan();widget()}).subscribe();
 }
-const go=()=>{const v='sqcj'.includes(P);$('main').hidden=v;$('stats').hidden=P!=='s';$('qv').hidden=P!=='q';$('cv').hidden=P!=='c';$('jv').hidden=P!=='j';load()};
+const go=()=>{const v='sqcjx'.includes(P);$('xv').hidden=P!=='x';$('main').hidden=v;$('stats').hidden=P!=='s';$('qv').hidden=P!=='q';$('cv').hidden=P!=='c';$('jv').hidden=P!=='j';load()};
 $('note').addEventListener('input',e=>{cur().n=e.target.value;clearTimeout(timer);timer=setTimeout(persist,600)});
 function add(){const t=$('new').value.trim();if(!t)return;cur().i.push({id:uid8(),t,d:false,s:[]});$('new').value='';persist();render();$('new').focus()}
 $('addBtn').onclick=add;
@@ -466,7 +537,8 @@ $('prev').onclick=()=>{off--;go()};$('next').onclick=()=>{off++;go()};$('title')
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{P=b.dataset.p;off=0;document.querySelectorAll('#tabs button').forEach(o=>o.setAttribute('aria-selected',o===b));$('prev').style.visibility=$('next').style.visibility=P==='s'?'hidden':'visible';go()});
 $('model').onchange=e=>{cur().m=e.target.value;persist();render()};
 $('tbtn').onclick=()=>{const s=$('ts').value,e=$('te').value,t=$('tt').value.trim();if(!t||!s||!e||mins(e)<=mins(s)){$('terr').textContent=!t?'Enter a title':'End must be after start';return}$('terr').textContent='';const c=cur();c.tb=c.tb||[];c.tb.push({id:uid8(),s,e,t,c:+$('tc').value,d:false});$('tt').value='';persist();render()};
-$('qsvg').addEventListener('click',e=>{const g=e.target.closest('g[data-i]');if(g){qi=+g.getAttribute('data-i');drawQ();infoQ()}});
+let qz=1;const qzoom=d=>{qz=Math.max(1,Math.min(2.6,qz+d));$('qsvg').style.width=Math.round(qz*100)+'%';$('qzl').textContent=Math.round(qz*100)+'%'};$('qzi').onclick=()=>qzoom(.4);$('qzo').onclick=()=>qzoom(-.4);
+$('qsvg').addEventListener('click',e=>{const g=e.target.closest('g.c');if(g){qi=+g.getAttribute('data-i');drawQ();infoQ()}});
 $('qs').onchange=e=>{qi=+e.target.value;drawQ();infoQ()};
 $('qr').oninput=e=>{qb.q[qi+1]=+e.target.value;readQ();drawQ();sv('quran')};
 $('bsvg').addEventListener('click',e=>{const g=e.target.closest('[data-i]');if(g){ci=+g.getAttribute('data-i');drawC();infoC()}});
