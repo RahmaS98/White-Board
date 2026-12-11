@@ -173,7 +173,7 @@ const uid8=()=>Math.random().toString(36).slice(2,9),mk=t=>document.createElemen
 const norm=d=>({hb:Array.isArray(d&&d.hb)?d.hb:[],st:Array.isArray(d&&d.st)?d.st:[],pj:Array.isArray(d&&d.pj)?d.pj:[],g:(d&&d.g)||'',q:(d&&d.q)||{},br:Array.isArray(d&&d.br)?d.br:[],sx:Array.isArray(d&&d.sx)?d.sx:[],n:(d&&d.n)||'',m:(d&&d.m)||'list',tb:Array.isArray(d&&d.tb)?d.tb:[],w:(d&&d.w)||0,sc:(d&&d.sc)||{},i:(Array.isArray(d&&d.i)?d.i:[]).map((x,n)=>({...x,id:x.id||'o'+n,s:Array.isArray(x.s)?x.s:[]}))});
 const cur=()=>cache[key()]||(cache[key()]=norm(uid&&ls('wb-'+uid+'-'+key())));
 const say=t=>$('status').textContent=t;
-let PR=null;const ws=t=>{$('ws').textContent=' · v18 '+t};
+let PR=null;const ws=t=>{$('ws').textContent=' · v19 '+t};
 function pref(){if(PR)return PR;const C=window.Capacitor;if(!C)return null;try{PR=(C.Plugins&&C.Plugins.WidgetBridge)||(C.registerPlugin&&C.registerPlugin('WidgetBridge'))}catch(e){ws('bridge error: '+e)}return PR}
 let lastW='';
 function widget(){if(!uid)return;const p=pref();if(!p){ws('no app bridge (use the APK)');return}
@@ -188,7 +188,8 @@ function widget(){if(!uid)return;const p=pref();if(!p){ws('no app bridge (use th
   const pl={title:base('d',0).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}),body:b||'Nothing yet.',urgent:urg.slice(0,5).join('\n')},j=JSON.stringify(pl);
   if(j===lastW)return;lastW=j;ws('sending to widget…');
   try{p.setData(pl).then(()=>ws('widget updated'),e=>{lastW='';ws('widget error: '+((e&&e.message)||e))})}catch(e){lastW='';ws('widget error: '+e)}}
-async function push(k){
+const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v),lastP={};
+async function push(k){lastP[k]=(lastP[k]||[]).concat(canon(cache[k])).slice(-12);
   const {error}=await sb.from('boards').upsert({user_id:uid,key:k,data:cache[k]},{onConflict:'user_id,key'});
   if(error){if(!dirty.includes(k))dirty.push(k);ls('wb-dirty-'+uid,dirty);say('Offline. Will sync when connected.')}
   else{dirty=dirty.filter(x=>x!==k);ls('wb-dirty-'+uid,dirty);say('Synced across your devices')}
@@ -700,8 +701,11 @@ function live(){
   if(chan)sb.removeChannel(chan);
   chan=sb.channel('boards-'+uid).on('postgres_changes',{event:'*',schema:'public',table:'boards',filter:'user_id=eq.'+uid},p=>{
     const r=p.new;if(!r||!r.key||dirty.includes(r.key))return;
-    cache[r.key]=norm(r.data);ls('wb-'+uid+'-'+r.key,cache[r.key]);
-    if(r.key===key()&&P!=='s')render();else if(P==='w'&&r.key[0]==='d'&&cur().m==='plan')renderPlan();widget()}).subscribe();
+    if((lastP[r.key]||[]).includes(canon(r.data)))return;
+    const nd=norm(r.data),old=cache[r.key];if(old){Object.keys(old).forEach(f=>delete old[f]);Object.assign(old,nd)}else cache[r.key]=nd;ls('wb-'+uid+'-'+r.key,cache[r.key]);
+    if(r.key===key()&&P!=='s')render();else if(P==='w'&&r.key[0]==='d'&&cur().m==='plan')renderPlan();
+    const ae=document.activeElement.tagName;if(ae!=='INPUT'&&ae!=='TEXTAREA'){if(r.key==='habits'&&P==='h'&&hb)renderH();else if(r.key==='projects'&&P==='j'&&jb)renderJ();else if(r.key==='stored'&&P==='x'&&xb)renderX();else if(r.key==='quran'&&P==='q'&&qb){drawQ();infoQ()}else if(r.key==='brain'&&P==='c'&&brb){bL=null;drawC();infoC()}}
+    widget()}).subscribe();
 }
 const go=()=>{const v='sqcjxh'.includes(P);$('hv').hidden=P!=='h';$('xv').hidden=P!=='x';$('main').hidden=v;$('stats').hidden=P!=='s';$('qv').hidden=P!=='q';$('cv').hidden=P!=='c';$('jv').hidden=P!=='j';load()};
 $('note').addEventListener('input',e=>{cur().n=e.target.value;clearTimeout(timer);timer=setTimeout(persist,600)});
